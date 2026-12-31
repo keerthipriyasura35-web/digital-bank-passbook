@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Bank Passbook — Online Passbook Simulation</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="container landing-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/>
+            <path d="M4 10v11"/><path d="M20 10v11"/>
+            <path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/>
+          </svg>
+        </span>
+        <span>
+          Digital Bank Passbook
+          <span class="brand-sub">Academic Banking Portal</span>
+        </span>
+      </a>
+      <div class="landing-nav-actions">
+        <a href="login.html" class="btn btn-ghost-light btn-sm">Login</a>
+        <a href="register.html" class="btn btn-light btn-sm btn-sm-hide">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-sim">Educational Banking Simulation</span>
+          <h1>Your Traditional Bank Passbook, Reimagined Digitally.</h1>
+          <p>
+            Track simulated deposits and withdrawals, inspect your account balance in real time,
+            search your full transaction ledger, and download formatted PDF or CSV bank statements
+            from one secure portal.
+          </p>
+          <div class="hero-actions">
+            <a href="register.html" class="btn btn-light btn-lg">Open Simulated Account</a>
+            <a href="login.html" class="btn btn-ghost-light btn-lg">Login to Passbook</a>
+          </div>
+          <div class="hero-note">
+            Note: Fictional accounts and simulated entries only. No real bank accounts, UPI, or payment gateways are connected.
+          </div>
+        </div>
+
+        <div class="preview-passbook" aria-label="Sample passbook preview">
+          <div class="preview-passbook-head">
+            <div class="label">Available Simulated Balance</div>
+            <div class="amt tabular">₹20,951.50</div>
+            <div class="meta">
+              <span>Aarav Sharma</span>
+              <span class="tabular">XXXX-XXXX-0314</span>
+            </div>
+          </div>
+          <div class="preview-passbook-body">
+            <div class="preview-row">
+              <div>
+                <strong>Internship mini-project reward</strong>
+                <small>TXN20261219-4A9E &middot; Deposit</small>
+              </div>
+              <span class="text-green fw-700 tabular">+₹4,200.00</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong>Metro travel card top-up</strong>
+                <small>TXN20261221-8B1F &middot; Withdrawal</small>
+              </div>
+              <span class="text-red fw-700 tabular">-₹650.00</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong>Broadband &amp; mobile recharge</strong>
+                <small>TXN20261215-2C7D &middot; Withdrawal</small>
+              </div>
+              <span class="text-red fw-700 tabular">-₹1,499.00</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <strong>Freelance web design stipend</strong>
+                <small>TXN20261204-9E3A &middot; Deposit</small>
+              </div>
+              <span class="text-green fw-700 tabular">+₹3,500.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Built Like a Real Digital Banking Portal</h2>
+          <p>
+            Designed for Backend Development Fundamentals — showcasing REST APIs, MongoDB with Mongoose,
+            JWT authentication, atomic balance updates, and streaming statement exports.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Secure JWT &amp; bcrypt Auth</h3>
+            <p>Passwords are salted and hashed with bcrypt before storage. Protected APIs verify JWT tokens and strictly scope every query to the logged-in user.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><polyline points="8 12 12 16 16 12"/></svg>
+            </div>
+            <h3>Simulated Deposits</h3>
+            <p>Credit positive simulated amounts with remarks. Every calculation uses integer paise in MongoDB to prevent floating-point rounding bugs.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="8"/><polyline points="8 12 12 8 16 12"/></svg>
+            </div>
+            <h3>Protected Withdrawals</h3>
+            <p>Atomic balance checks reject overdraft attempts automatically, keeping your passbook ledger and account balance consistent at all times.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>Search &amp; Filter Ledger</h3>
+            <p>Search by transaction ID or remarks, filter by deposits or withdrawals, narrow by date range, sort newest or oldest first, and click rows for receipts.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            </div>
+            <h3>PDF &amp; CSV Statements</h3>
+            <p>Stream clean bank-grade PDF statements via PDFKit and spreadsheet-ready CSV files with opening/closing balances and masked account numbers.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3>MongoDB + SQLite Logging</h3>
+            <p>Users, accounts, and transactions live in MongoDB (Mongoose). Lightweight user activity events are recorded separately in SQLite without duplicating ledger data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="sim-banner">
+          <div>
+            <h3>Ready to try the Digital Bank Passbook?</h3>
+            <p>Create your own fictional student account in seconds or log in using the demo account after seeding.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="register.html" class="btn btn-light">Create Free Account</a>
+            <a href="login.html" class="btn btn-ghost-light">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>Digital Bank Passbook</strong> &mdash; BTech 2nd-Year Backend Development Fundamentals Project.<br />
+      Educational simulation only. Do not enter real bank details or sensitive financial information.
+    </div>
+  </footer>
+</body>
+</html>

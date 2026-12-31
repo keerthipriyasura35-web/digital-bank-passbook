@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Digital Bank Passbook</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/>
+            <path d="M4 10v11"/><path d="M20 10v11"/>
+            <path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/>
+          </svg>
+        </span>
+        <span>
+          Digital Bank Passbook
+          <span class="brand-sub">Simulated Portal</span>
+        </span>
+      </a>
+
+      <div class="auth-aside-content">
+        <h2>Open your digital passbook in minutes.</h2>
+        <p>Every registered user receives a unique fictional 12-digit account number starting at ₹0.00 balance.</p>
+        <ul class="auth-checklist">
+          <li>
+            <span class="dot">&#10003;</span>
+            Bcrypt-hashed passwords (never stored in plain text)
+          </li>
+          <li>
+            <span class="dot">&#10003;</span>
+            Unique masked account number &amp; transaction IDs
+          </li>
+          <li>
+            <span class="dot">&#10003;</span>
+            Instant simulated deposit, withdrawal &amp; statement access
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-aside-footer">
+        Educational banking simulation only. No real financial data is collected.
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Create Account</h1>
+        <p class="subtitle">Register to start maintaining your simulated bank passbook.</p>
+
+        <div id="authAlert" class="alert hidden" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name</label>
+            <input type="text" id="name" class="form-control" placeholder="e.g., Priya Verma" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input type="email" id="email" class="form-control" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="form-control" placeholder="10-digit number" maxlength="10" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="accountType">Simulated Account Type</label>
+            <select id="accountType" class="form-control">
+              <option value="Savings Account">Savings Account</option>
+              <option value="Student Savings Account">Student Savings Account</option>
+              <option value="Current Account">Current Account</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <input type="password" id="password" class="form-control" placeholder="Min. 8 chars" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter password" required />
+            </div>
+          </div>
+          <span class="form-hint" style="margin:-8px 0 16px;">
+            Use at least 8 characters with both letters and numbers.
+          </span>
+
+          <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block btn-lg">
+            Create Passbook Account
+          </button>
+        </form>
+
+        <div class="auth-footer-link">
+          Already have an account? <a href="login.html" class="fw-600">Login here</a><br />
+          <a href="index.html" style="font-size:0.84rem;" class="text-muted">&larr; Back to home</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

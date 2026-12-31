@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Digital Bank Passbook</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="dashboard" data-title="Dashboard">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="topbar-mount"></div>
+
+      <main class="page-content">
+        <div id="dashboardAlert" class="alert hidden" role="alert"></div>
+
+        <!-- Account Summary Hero Card -->
+        <section class="passbook-hero">
+          <div class="passbook-hero-left">
+            <div class="eyebrow">Digital Bank Passbook &middot; Simulated Account</div>
+            <h2 id="welcomeHeading">Welcome back</h2>
+            <div class="passbook-hero-meta">
+              <span>Holder: <strong id="holderName">-</strong></span>
+              <span>Account No: <strong id="maskedAccountNo" class="tabular">XXXX-XXXX-••••</strong></span>
+              <span>Type: <strong id="accountTypeText">-</strong></span>
+            </div>
+          </div>
+
+          <div class="passbook-hero-right">
+            <div class="bal-label">Available Simulated Balance</div>
+            <div class="bal-value tabular" id="currentBalance">₹0.00</div>
+            <div class="passbook-hero-actions">
+              <a href="deposit.html" class="btn btn-success btn-sm">+ Deposit</a>
+              <a href="withdraw.html" class="btn btn-ghost-light btn-sm">&minus; Withdraw</a>
+              <a href="statements.html" class="btn btn-light btn-sm">Statements</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Summary Metrics -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Current Balance</span>
+              <span class="stat-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+            </div>
+            <div class="stat-value tabular" id="statBalance">₹0.00</div>
+            <div class="stat-foot">Updated atomically in paise</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Deposits</span>
+              <span class="stat-icon green">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              </span>
+            </div>
+            <div class="stat-value tabular text-green" id="totalDeposits">₹0.00</div>
+            <div class="stat-foot">Cumulative simulated credits</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Withdrawals</span>
+              <span class="stat-icon red">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+            </div>
+            <div class="stat-value tabular text-red" id="totalWithdrawals">₹0.00</div>
+            <div class="stat-foot">Cumulative simulated debits</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Transactions</span>
+              <span class="stat-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </span>
+            </div>
+            <div class="stat-value tabular" id="totalTransactions">0</div>
+            <div class="stat-foot">Entries recorded in MongoDB</div>
+          </div>
+        </section>
+
+        <!-- Recent Transactions + Activity Log -->
+        <section class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Transactions</h2>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="refreshDashboardBtn">Refresh</button>
+                <a href="transactions.html" class="btn btn-primary btn-sm">View All</a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table compact">
+                <thead>
+                  <tr>
+                    <th>Txn ID</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th class="text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTransactionsBody">
+                  <tr>
+                    <td colspan="5" class="empty-state">Loading recent transactions...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Activity Log</h2>
+              <span class="badge badge-status">SQLite</span>
+            </div>
+            <div class="card-body">
+              <ul class="activity-list" id="recentActivityList">
+                <li class="text-muted" style="font-size:0.86rem;">Loading activity logs...</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

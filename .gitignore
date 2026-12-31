@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment variables
+.env
+backend/.env
+
+# Logs & local SQLite DB
+backend/logs/*.log
+backend/logs/*.sqlite
+backend/logs/*.sqlite-journal
+
+# Embedded local MongoDB data
+backend/data/
+
+# User uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/logs/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Digital Bank Passbook</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/>
+            <path d="M4 10v11"/><path d="M20 10v11"/>
+            <path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/>
+          </svg>
+        </span>
+        <span>
+          Digital Bank Passbook
+          <span class="brand-sub">Simulated Portal</span>
+        </span>
+      </a>
+
+      <div class="auth-aside-content">
+        <h2>Welcome back to your digital passbook.</h2>
+        <p>Sign in securely using JWT authentication to access your simulated account balance, ledger, and downloadable statements.</p>
+        <ul class="auth-checklist">
+          <li>
+            <span class="dot">&#10003;</span>
+            Protected user-specific data access
+          </li>
+          <li>
+            <span class="dot">&#10003;</span>
+            Real-time deposit &amp; withdrawal tracking
+          </li>
+          <li>
+            <span class="dot">&#10003;</span>
+            Instant PDF &amp; CSV statement exports
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-aside-footer">
+        Educational banking simulation only. Fictional accounts &amp; transactions.
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Sign In</h1>
+        <p class="subtitle">Enter your registered email address and password to continue.</p>
+
+        <div id="authAlert" class="alert hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required />
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block btn-lg">
+            Login to Dashboard
+          </button>
+        </form>
+
+        <div class="demo-box">
+          <div>
+            <strong>Demo Account (after seed):</strong><br />
+            <code>aarav.demo@passbook.edu</code> / <code>Password123</code>
+          </div>
+          <button type="button" id="fillDemoBtn" class="btn btn-secondary btn-sm">Fill</button>
+        </div>
+
+        <div class="auth-footer-link">
+          Don't have an account? <a href="register.html" class="fw-600">Register now</a><br />
+          <a href="index.html" style="font-size:0.84rem;" class="text-muted">&larr; Back to home</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

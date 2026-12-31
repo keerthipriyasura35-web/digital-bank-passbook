@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transaction History — Digital Bank Passbook</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="transactions" data-title="Transaction History">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="topbar-mount"></div>
+
+      <main class="page-content">
+        <div id="txnAlert" class="alert hidden" role="alert"></div>
+
+        <!-- Search & Filter Bar -->
+        <section class="card" style="margin-bottom:20px;">
+          <div class="card-body">
+            <form id="filterForm" class="filter-bar">
+              <div>
+                <label class="form-label" for="searchInput">Search</label>
+                <input type="text" id="searchInput" class="form-control" placeholder="Transaction ID or remarks..." />
+              </div>
+              <div>
+                <label class="form-label" for="typeFilter">Type</label>
+                <select id="typeFilter" class="form-control">
+                  <option value="all">All Types</option>
+                  <option value="deposit">Deposits Only</option>
+                  <option value="withdrawal">Withdrawals Only</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="fromDate">From Date</label>
+                <input type="date" id="fromDate" class="form-control" />
+              </div>
+              <div>
+                <label class="form-label" for="toDate">To Date</label>
+                <input type="date" id="toDate" class="form-control" />
+              </div>
+              <div>
+                <label class="form-label" for="sortOrder">Sort By Date</label>
+                <select id="sortOrder" class="form-control">
+                  <option value="desc">Newest First</option>
+                  <option value="asc">Oldest First</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Transactions Table -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Passbook Ledger</h2>
+            <div style="display:flex; gap:8px;">
+              <a href="deposit.html" class="btn btn-success btn-sm">+ Deposit</a>
+              <a href="withdraw.html" class="btn btn-danger-outline btn-sm">&minus; Withdraw</a>
+              <a href="statements.html" class="btn btn-secondary btn-sm">Export Statement</a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Transaction Date</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th class="text-right">Amount</th>
+                  <th>Status</th>
+                  <th class="text-right">Balance After</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsBody">
+                <tr>
+                  <td colspan="7" class="empty-state">Loading transactions...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <span id="paginationInfo">Loading...</span>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="prevPageBtn" class="btn btn-secondary btn-sm" disabled>&larr; Previous</button>
+              <button type="button" id="nextPageBtn" class="btn btn-secondary btn-sm" disabled>Next &rarr;</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Transaction Details Modal -->
+  <div id="txnModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Transaction Details</h3>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-list">
+          <div class="detail-item">
+            <span class="detail-label">Transaction ID</span>
+            <span class="detail-value txn-id" id="modalTxnId">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date &amp; Time</span>
+            <span class="detail-value" id="modalDate">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Transaction Type</span>
+            <span class="detail-value" id="modalType">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Description</span>
+            <span class="detail-value" id="modalDesc">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Amount</span>
+            <span class="detail-value" id="modalAmount">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Status</span>
+            <span class="detail-value" id="modalStatus">-</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Balance After Transaction</span>
+            <span class="detail-value tabular" id="modalBalance">-</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Details — Digital Bank Passbook</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="account" data-title="Account Details">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="topbar-mount"></div>
+
+      <main class="page-content">
+        <div id="accountAlert" class="alert hidden" role="alert"></div>
+
+        <div class="two-col-equal">
+          <!-- Read-only Account Summary -->
+          <section class="card">
+            <div class="card-header">
+              <h2>Passbook Account Information</h2>
+              <span class="badge badge-status">Simulated</span>
+            </div>
+            <div class="card-body">
+              <div class="detail-list">
+                <div class="detail-item">
+                  <span class="detail-label">Account Holder Name</span>
+                  <span class="detail-value" id="detailName">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Account Number (Masked)</span>
+                  <span class="detail-value tabular" id="detailAcctNo">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Account Type</span>
+                  <span class="detail-value" id="detailAcctType">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Email Address</span>
+                  <span class="detail-value" id="detailEmail">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Phone Number</span>
+                  <span class="detail-value tabular" id="detailPhone">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Account Creation Date</span>
+                  <span class="detail-value" id="detailCreated">-</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Current Available Balance</span>
+                  <span class="detail-value tabular text-green" id="detailBalance" style="font-size:1.2rem;">₹0.00</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Editable Safe Profile Fields -->
+          <section class="card">
+            <div class="card-header">
+              <h2>Update Profile Details</h2>
+            </div>
+            <div class="card-body">
+              <div class="avatar-section">
+                <div class="avatar-circle lg" id="avatarPreview">U</div>
+                <div>
+                  <div class="fw-600">Profile Photo (Optional)</div>
+                  <div class="form-hint" style="margin-top:2px;">JPG, PNG, or WEBP up to 2 MB (handled via Multer).</div>
+                  <div class="avatar-actions">
+                    <label class="btn btn-secondary btn-sm" for="avatarFileInput" style="margin:0; cursor:pointer;">
+                      Upload Photo
+                    </label>
+                    <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                    <button type="button" id="removeAvatarBtn" class="btn btn-danger-outline btn-sm hidden">
+                      Remove Photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <form id="profileForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="editName">Full Name</label>
+                  <input type="text" id="editName" class="form-control" required />
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="editPhone">Phone Number</label>
+                    <input type="tel" id="editPhone" class="form-control" maxlength="10" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="editAccountType">Account Type</label>
+                    <select id="editAccountType" class="form-control">
+                      <option value="Savings Account">Savings Account</option>
+                      <option value="Student Savings Account">Student Savings Account</option>
+                      <option value="Current Account">Current Account</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="readonlyEmail">Registered Email (Locked)</label>
+                    <input type="email" id="readonlyEmail" class="form-control" readonly />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="readonlyAcctNo">Account Number (Locked)</label>
+                    <input type="text" id="readonlyAcctNo" class="form-control tabular" readonly />
+                  </div>
+                </div>
+
+                <span class="form-hint" style="margin:-6px 0 16px;">
+                  For security, email, account number, and balance cannot be edited directly.
+                </span>
+
+                <button type="submit" id="saveProfileBtn" class="btn btn-primary btn-block">
+                  Save Profile Changes
+                </button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

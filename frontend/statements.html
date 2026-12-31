@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Statements — Digital Bank Passbook</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="statements" data-title="Bank Statements">
+  <div class="app-shell">
+    <div id="sidebar-mount"></div>
+
+    <div class="app-main">
+      <div id="topbar-mount"></div>
+
+      <main class="page-content">
+        <div id="stmtAlert" class="alert hidden" role="alert"></div>
+
+        <!-- Statement Generator Card -->
+        <section class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <h2>Generate &amp; Download Account Statement</h2>
+            <span class="badge badge-status">PDF &amp; CSV Streams</span>
+          </div>
+          <div class="card-body">
+            <div class="form-row" style="margin-bottom:14px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="stmtFrom">From Date</label>
+                <input type="date" id="stmtFrom" class="form-control" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="stmtTo">To Date</label>
+                <input type="date" id="stmtTo" class="form-control" />
+              </div>
+            </div>
+
+            <div class="quick-amounts" style="margin-bottom:18px;">
+              <button type="button" class="chip-btn" data-range-days="7">Last 7 Days</button>
+              <button type="button" class="chip-btn" data-range-days="30">Last 30 Days</button>
+              <button type="button" class="chip-btn" data-range-days="90">Last 90 Days</button>
+              <button type="button" class="chip-btn" data-range-days="all">All Time</button>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" id="previewStmtBtn" class="btn btn-secondary">
+                Preview Statement
+              </button>
+              <button type="button" id="downloadPdfBtn" class="btn btn-primary">
+                Download PDF Statement
+              </button>
+              <button type="button" id="downloadCsvBtn" class="btn btn-success">
+                Download CSV Statement
+              </button>
+            </div>
+            <span class="form-hint" style="margin-top:10px;">
+              Statements are streamed directly from the Express backend using PDFKit and CSV streaming — no permanent files are stored on the server.
+            </span>
+          </div>
+        </section>
+
+        <!-- Statement Preview -->
+        <section id="statementPreview" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2>Statement Preview</h2>
+              <div class="form-hint" style="margin:2px 0 0;">
+                <strong id="stmtHolder">-</strong> &middot;
+                Account: <span id="stmtAcctNo" class="tabular">-</span> &middot;
+                Period: <span id="stmtPeriod">-</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="stmt-summary-grid">
+              <div class="stmt-metric">
+                <div class="label">Opening Balance</div>
+                <div class="value tabular" id="stmtOpening">₹0.00</div>
+              </div>
+              <div class="stmt-metric">
+                <div class="label">Total Deposits</div>
+                <div class="value tabular text-green" id="stmtDeposits">+₹0.00</div>
+              </div>
+              <div class="stmt-metric">
+                <div class="label">Total Withdrawals</div>
+                <div class="value tabular text-red" id="stmtWithdrawals">-₹0.00</div>
+              </div>
+              <div class="stmt-metric" style="background:var(--blue-50); border-color:var(--blue-100);">
+                <div class="label">Closing Balance</div>
+                <div class="value tabular" id="stmtClosing">₹0.00</div>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="border:1px solid var(--border); border-radius:var(--radius-sm);">
+              <table class="data-table compact">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Transaction ID</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th class="text-right">Amount</th>
+                    <th class="text-right">Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="stmtTableBody">
+                  <tr>
+                    <td colspan="6" class="empty-state">Select a date range and click Preview Statement.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/statements.js"></script>
+</body>
+</html>
